@@ -4,8 +4,8 @@ While searching for the Page-Fault handler within the HAL for 32 bit arm, didn't
 
 but:
 
-- ARM Data Abort
-- ARM Prefetch Abort
+- ARM Data Abort ("Data Access Memory Abort")
+- ARM Prefetch Abort ("Instruction Fetch Memory Abort")
 ```
 FUNCTION(arm_prefetch_abort)
     saveall_offset #4
@@ -24,3 +24,6 @@ FUNCTION(arm_data_abort)
     restoreall
 ```
 
+These *Memory Aborts* can have different causes such as "alignment fault", "translation fault", "access flag fault", "domain fault", "permission fault", "debug event", "synchronous external abort", "asynchronous external abort", etc...
+
+The "translation fault" is especially interesting, since that is a Page Fault (i think).
