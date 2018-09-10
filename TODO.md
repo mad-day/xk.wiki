@@ -4,7 +4,7 @@ Just some Notes
 
 * TLB shootdown.
     * In `include/kernel/mp.h` add `MP_IPI_INVALIDATE_TLB` to `mp_ipi_t`.
-    * Add a function for this task, like `mp_invalidate_tlb()`.
+    * Add a function for this task, like `void mp_invalidate_tlb(void);`.
 * Extend the thread data structure in `include/kernel/thread.h` for User Process control.
     * Add a new field like 'void *user_data;'
     * ,or build a structure enclosing `thread_t`
